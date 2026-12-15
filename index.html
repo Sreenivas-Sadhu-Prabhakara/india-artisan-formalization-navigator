@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>India Artisan Formalization Navigator · Open MSME</title>
+  <meta name="description" content="Answer a few questions about your craft, your turnover and how you sell, and get the order to take Udyam, GST, HSN and craft marks in — each one with the rule it came from and the papers to carry.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="India Artisan Formalization Navigator · Open MSME">
+  <meta property="og:description" content="The order to take Udyam, GST, HSN and craft marks in — with the rule behind each step and one document checklist.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">artisan navigator</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Craft · India</div>
+        <h1>India artisan formalization navigator</h1>
+        <p class="lede">Udyam, GST, HSN, a craft mark, an export code — the list is not long, but the order matters and most of it does not apply to you yet. Answer a few questions and see which registrations are actually required, which can wait, and what to carry to each counter.</p>
+        <div class="who">
+          <span class="pill">Artisans and micro craft units</span>
+          <span class="pill">Guidance to prepare, not advice</span>
+          <span class="pill reg">Every step cites its rule</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card">
+          <h2>Your situation</h2>
+
+          <div class="field">
+            <label for="turnover">Annual turnover <span class="hint">last year, or what you expect this year</span></label>
+            <div class="inp has-pre">
+              <span class="pre">&#8377;</span>
+              <input type="text" id="turnover" inputmode="decimal" autocomplete="off" value="6,00,000">
+            </div>
+            <p class="undertext">Type it any way you say it: <code>6,00,000</code>, <code>6L</code>, <code>1.2cr</code>.</p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="supplies">What you sell</label>
+              <select id="supplies"></select>
+            </div>
+            <div class="field">
+              <label for="craft">Your craft</label>
+              <select id="craft"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="entity">Organised as</label>
+            <select id="entity"></select>
+          </div>
+
+          <h3 class="subhead">How you sell</h3>
+
+          <div class="field">
+            <label for="eco">Marketplace selling</label>
+            <select id="eco"></select>
+          </div>
+
+          <div class="checks">
+            <label class="chk" id="wrap-ecoIntrastateOnly"><input type="checkbox" id="ecoIntrastateOnly" checked> <span>…but only to buyers inside my own State</span></label>
+            <label class="chk"><input type="checkbox" id="interstate"> <span>I sell to buyers in other States</span></label>
+            <label class="chk"><input type="checkbox" id="exports"> <span>I export, or I have an export order coming</span></label>
+          </div>
+
+          <h3 class="subhead">Two things only you can answer</h3>
+
+          <div class="field">
+            <label for="giStatus">Is your craft covered by a registered geographical indication (GI)?</label>
+            <select id="giStatus">
+              <option value="unknown">I am not sure</option>
+              <option value="yes">Yes, and I produce it in that area</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="lowerThreshold"> <span>My State is on the lower-threshold (special category) list <em>check current rules</em></span></label>
+          </div>
+
+          <h3 class="subhead">What you already have</h3>
+          <div class="checks grid2">
+            <label class="chk"><input type="checkbox" id="hasPan" checked> <span>PAN</span></label>
+            <label class="chk"><input type="checkbox" id="hasAadhaar" checked> <span>Aadhaar, mobile linked</span></label>
+            <label class="chk"><input type="checkbox" id="haveUdyam"> <span>Udyam registration</span></label>
+            <label class="chk"><input type="checkbox" id="haveGst"> <span>GST registration</span></label>
+            <label class="chk"><input type="checkbox" id="haveVishwakarma"> <span>PM Vishwakarma</span></label>
+            <label class="chk"><input type="checkbox" id="haveIec"> <span>Importer-Exporter Code</span></label>
+          </div>
+
+          <details class="rulebox">
+            <summary>Thresholds and limits you can edit <em>check current rules</em></summary>
+            <p class="undertext">These are prefilled so the tool has something to work with. They are set by notification, they differ by State and they change. Confirm them on the GST portal or with your own adviser and correct them here — nothing below is a statement of today's law.</p>
+            <div class="row2">
+              <div class="field">
+                <label for="thGoods">GST threshold &mdash; goods only</label>
+                <div class="inp has-pre"><span class="pre">&#8377;</span><input type="text" id="thGoods" inputmode="decimal" autocomplete="off" value="40,00,000"></div>
+              </div>
+              <div class="field">
+                <label for="thServices">GST threshold &mdash; services</label>
+                <div class="inp has-pre"><span class="pre">&#8377;</span><input type="text" id="thServices" inputmode="decimal" autocomplete="off" value="20,00,000"></div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="thGoodsLower">Lower-threshold State &mdash; goods</label>
+                <div class="inp has-pre"><span class="pre">&#8377;</span><input type="text" id="thGoodsLower" inputmode="decimal" autocomplete="off" value="20,00,000"></div>
+              </div>
+              <div class="field">
+                <label for="thServicesLower">Lower-threshold State &mdash; services</label>
+                <div class="inp has-pre"><span class="pre">&#8377;</span><input type="text" id="thServicesLower" inputmode="decimal" autocomplete="off" value="10,00,000"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="hsnSix">Turnover above which an invoice carries six HSN digits</label>
+              <div class="inp has-pre"><span class="pre">&#8377;</span><input type="text" id="hsnSix" inputmode="decimal" autocomplete="off" value="5,00,00,000"></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="card sticky">
+          <h2>Where you stand</h2>
+          <div class="result-primary">
+            <div class="k">GST registration</div>
+            <div class="v" id="gst-main">&mdash;</div>
+            <div class="sub" id="gst-sub">&mdash;</div>
+          </div>
+
+          <table class="breakdown">
+            <tbody id="counts"></tbody>
+          </table>
+
+          <ul class="errors" id="errors" hidden></ul>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+          </div>
+          <p class="undertext">Nothing you type leaves this page. There is no server, no account and no network call &mdash; close the tab and it is gone.</p>
+        </section>
+      </div>
+
+      <section id="roadmap" class="roadmap"></section>
+
+      <section class="card checklist-card">
+        <h2>One checklist to carry</h2>
+        <p class="undertext">Every paper the required and recommended steps above ask for, listed once, most-asked-for first.</p>
+        <ul class="checklist" id="checklist"></ul>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Going formal is not one decision; it is a short sequence, and most artisans are told to do all of it at once by someone charging for each piece. This page sorts the sequence into four stages and marks each registration <strong>required</strong>, <strong>recommended</strong>, <strong>not yet</strong>, <strong>optional</strong> or <strong>not needed for you</strong> — and shows the rule each verdict came from, so you can check it rather than take it on trust.</p>
+        <p><strong>Stage 1 proves the unit exists.</strong> PAN, Aadhaar and then <strong>Udyam</strong> — free, self-declared, and the one number every later step asks for. If you have no PAN, the Udyam Assist Platform exists for exactly that case. <strong>PM Vishwakarma</strong> sits here too, because it registers the artisan rather than the enterprise.</p>
+        <p><strong>Stage 2 settles the tax position.</strong> The common and expensive mistake is registering for GST before you have to. Registration is compulsory on named grounds whatever your turnover — an export, inter-State supply of goods, selling goods through a marketplace beyond your State — and otherwise only once turnover passes the threshold. Below that line, with none of those grounds, you are not required to register; the tool says how much room is left. Services are treated more leniently than goods on the inter-State and marketplace grounds, and the tool shows which exemption it is relying on so you can confirm it. The <strong>HSN code</strong> for each product comes next, because a buyer asks for it before anything else.</p>
+        <p><strong>Stage 3 proves the work is handmade.</strong> A <strong>geographical indication</strong> is owned by an association of producers in a defined area, never by one artisan — what an individual gets is <em>authorised user</em> status on an existing GI. Alongside it sit the Handloom Mark, the India Handloom Brand, Silk Mark and Craftmark, each for a particular kind of product, and a <strong>trade mark</strong> for your own name as against the craft's name.</p>
+        <p><strong>Stage 4 is only for selling beyond your State</strong> — a marketplace account, an Importer-Exporter Code, the bank AD code registered at the port you actually ship from, and membership of the export promotion council for your product line. None of it is worth doing before an order is in view.</p>
+
+        <details class="assumptions">
+          <summary>What is fixed here, and what you must check</summary>
+          <p><strong>Named rules are quoted, numbers are not asserted.</strong> The Acts and schemes cited — the CGST Act, 2017, the IGST Act, 2017, the Geographical Indications of Goods (Registration and Protection) Act, 1999, the Trade Marks Act, 1999, the Foreign Trade (Development and Regulation) Act, 1992, the Ministry of MSME notification S.O. 2119(E) dated 26 June 2020, PM Vishwakarma, the Handloom Mark, the India Handloom Brand, Silk Mark and Craftmark — are named because they exist and can be looked up. Every <em>amount</em> is different: the GST registration thresholds, the turnover line for six HSN digits, and every fee are set by notification, differ by State and change. They are editable fields labelled <strong>check current rules</strong>, prefilled only so the tool has something to compute with.</p>
+          <p><strong>The lower-threshold State list is not reproduced here.</strong> Which States carry the lower registration threshold has changed over time, so rather than print a list that may be stale the tool asks you, and lets you set the amounts yourself.</p>
+          <p><strong>HSN chapters, not codes.</strong> For each craft the tool names the two-digit Harmonized System chapter the code usually begins in. It does not guess the full eight-digit code for your product — look that up on the GST portal's HSN search or confirm it with your buyer.</p>
+          <p><strong>Exemptions are shown as conditions, not conclusions.</strong> Where an exemption keeps you out of compulsory registration — intra-State marketplace sales of goods, services through a marketplace, inter-State services — the tool states the condition and tells you to confirm the current notification, because these are the rules that move most often.</p>
+          <p><strong>What the tool does not do.</strong> It does not file anything, check any register, verify whether a GI covers your craft, confirm your trade is on the PM Vishwakarma list, or tell you your GST rate. It does not cover income tax, labour registrations beyond naming them, FSSAI for craft food products, or the credit and tender benefits that follow registration. Turnover is taken as one annual figure, which is how the thresholds read, but your own aggregate turnover may include supplies you have not counted.</p>
+        </details>
+
+        <div class="note">This is guidance to help you prepare, and to stop you paying for registrations you do not need yet. It is not legal, tax or financial advice. Confirm every threshold, fee and eligibility condition on the official portal, or with an adviser you choose, before you act on it.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/navigator.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

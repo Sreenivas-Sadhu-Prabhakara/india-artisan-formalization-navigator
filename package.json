@@ -1,0 +1,6 @@
+{
+  "name": "india-artisan-formalization-navigator",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
