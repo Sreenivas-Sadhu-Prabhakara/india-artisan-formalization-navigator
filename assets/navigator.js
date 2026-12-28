@@ -26,7 +26,11 @@
       mult = /^(c|cr)/.test(suffix[1]) ? 10000000n : 100000n;
       s = s.slice(0, s.length - suffix[1].length).trim();
     }
-    s = s.replace(/,/g, "").replace(/\s/g, "");
+    s = s.replace(/\s/g, "");
+    // A comma only between thousands (12,50,000 or 1,250,000): "1,5" or "25,00,00" is refused, not read as 15 or 2,50,000.
+    var whole0 = s.split(".")[0];
+    if (whole0.indexOf(",") >= 0 && !/^\d{1,3}(,\d{3})+$/.test(whole0) && !/^\d{1,2}(,\d{2})*,\d{3}$/.test(whole0)) return null;
+    s = s.replace(/,/g, "");
     if (!/^\d+(\.\d+)?$/.test(s)) return null;
     var parts = s.split(".");
     var whole = BigInt(parts[0]);
@@ -129,7 +133,7 @@
     var errors = [];
     function money(key, label) {
       var v = parseMoney(raw[key]);
-      if (v === null) errors.push(label + ": enter a plain number, or a figure like 12,50,000 / 12.5L / 1.2cr.");
+      if (v === null) errors.push(label + ": could not read \u201c" + String(raw[key]) + "\u201d. Enter a plain number, or a figure like 12,50,000 / 12.5L / 1.2cr (commas only between thousands).");
       return v === null ? 0n : v;
     }
     function pick(key, table, fallback) {
@@ -187,7 +191,7 @@
     });
     if (p.interstate && p.supplies !== "services" && !p.exports) out.push({
       code: "interstate-goods",
-      text: "You sell goods to buyers in other States. Inter-State taxable supply of goods is compulsory registration with no turnover floor, unless an exemption such as the one for handicraft sellers applies.",
+      text: "You sell goods to buyers in other States. Inter-State taxable supply of goods is compulsory registration with no turnover floor.",
       rule: "CGST Act, 2017 s.24"
     });
     if (p.eco === "goods" && !p.ecoIntrastateOnly) out.push({
@@ -230,7 +234,15 @@
     var limit = thresholdFor(p);
     var over = p.turnover > limit;
     // Only ground is inter-State sale of goods, within the s.22(1) limit: the handicraft exemption may apply.
-    var maybeExempt = triggers.length === 1 && triggers[0].code === "interstate-goods" && p.turnover <= p.thServices;
+    // Not with marketplace goods sales: the in-State marketplace exemption needs no inter-State supply at all.
+    var onlyInterstate = triggers.length === 1 && triggers[0].code === "interstate-goods";
+    var maybeExempt = onlyInterstate && p.turnover <= p.thServices && p.eco !== "goods";
+    // Say why the handicraft exemption does or does not help, so "no turnover floor" is not read as the whole story.
+    if (maybeExempt) triggers[0].text += " A handicraft seller within the registration limit may be exempt: see the conditions below.";
+    else if (onlyInterstate && p.turnover > p.thServices) triggers[0].text +=
+      " The exemption for handicraft sellers stops at the " + describeMoney(p.thServices) + " limit, and your turnover is above it.";
+    else if (onlyInterstate) triggers[0].text +=
+      " The exemption for handicraft sellers does not cover your marketplace sales, and the marketplace exemption needs you to make no inter-State supply (check current rules).";
     if (over) triggers.push({
       code: "threshold",
       text: "Your annual turnover of " + formatMoney(p.turnover) + " is above the " + describeMoney(limit) +
@@ -738,7 +750,7 @@
     var seen = Object.create(null);
     var out = [];
     steps.forEach(function (s) {
-      if (s.status !== "required" && s.status !== "recommended") return;
+      if (s.status !== "required" && s.status !== "recommended" && s.status !== "check") return;
       s.docs.forEach(function (d) {
         var key = d.toLowerCase();
         if (!seen[key]) {
@@ -754,7 +766,7 @@
   }
 
   function summary(steps) {
-    var counts = { done: 0, required: 0, soon: 0, recommended: 0, optional: 0, skip: 0 };
+    var counts = { done: 0, required: 0, check: 0, soon: 0, recommended: 0, optional: 0, skip: 0 };
     steps.forEach(function (s) { counts[s.status] += 1; });
     return counts;
   }

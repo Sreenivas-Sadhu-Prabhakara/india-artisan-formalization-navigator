@@ -139,7 +139,9 @@ test("inter-State supply of goods: required unless the handicraft exemption appl
   assert.equal(N.gstVerdict(profile({ turnover: R(50000), interstate: true, eco: "goods", ecoIntrastateOnly: false })).status, "required");
   // The GST step and the marketplace step follow the verdict.
   const planned = N.plan(profile({ turnover: R(50000), interstate: true, eco: "goods", ecoIntrastateOnly: true }));
-  assert.equal(byId(planned, "gst").status, "check");
+  // Review fix: an in-State marketplace seller who also ships to other States cannot use the marketplace exemption.
+  assert.equal(byId(planned, "gst").status, "required");
+  assert.match(byId(planned, "gst").because[0].text, /make no inter-State supply/);
   assert.equal(N.STATUS.check.label, "Required unless exempt — confirm");
   assert.ok(!byId(planned, "eco").because.some((b) => /enrolment number route/.test(b.text)));
 });
@@ -351,4 +353,37 @@ test("no step claims a fee or a figure it cannot source", () => {
     // Any rupee figure in a fee line must be hedged, since fees change.
     if (/₹|\d/.test(s.fee)) assert.match(s.fee, /check current rules|No fee|vary|varies/i, s.id + ": " + s.fee);
   });
+});
+
+test("handicraft 'check' verdict: counted, its papers listed, and the reason says when the exemption cannot help", () => {
+  // Review fix: summary() had no 'check' counter (NaN, so the GST step vanished from the totals) and
+  // checklist() dropped the GST papers.
+  const planned = N.plan(profile({ turnover: R(2000000), interstate: true })); // exactly at the s.22(1) limit
+  assert.equal(byId(planned, "gst").status, "check");
+  assert.equal(planned.summary.check, 1);
+  const total = Object.keys(planned.summary).reduce((a, k) => a + planned.summary[k], 0);
+  assert.equal(total, planned.steps.length);
+  for (const d of byId(planned, "gst").docs) assert.ok(planned.checklist.some((c) => c.doc === d), d);
+  assert.match(byId(planned, "gst").because[0].text, /may be exempt: see the conditions below/);
+  // Rs 30 lakh, goods only: under the 40 lakh goods limit but above the 20 lakh exemption limit.
+  const over = N.gstVerdict(profile({ turnover: R(3000000), interstate: true }));
+  assert.equal(over.status, "required");
+  assert.match(over.triggers[0].text, /stops at the 20 lakh limit, and your turnover is above it/);
+  // Special-category State: the lower services figure is the exemption limit.
+  assert.equal(N.gstVerdict(profile({ turnover: R(1500000), interstate: true, thServices: R(1000000) })).status, "required");
+  assert.equal(N.gstVerdict(profile({ turnover: R(1000000), interstate: true, thServices: R(1000000) })).status, "check");
+});
+
+test("money: a comma only as a thousands separator (trap 25)", () => {
+  assert.equal(N.parseMoney("12,50,000"), R(1250000));
+  assert.equal(N.parseMoney("1,250,000"), R(1250000));
+  assert.equal(N.parseMoney("12,50,000.50"), R(1250000) + 50n);
+  assert.equal(N.parseMoney("12.5L"), R(1250000));
+  assert.equal(N.parseMoney("1,5"), null);
+  assert.equal(N.parseMoney("25,00,00"), null);
+  assert.equal(N.parseMoney("80,50"), null);
+  assert.equal(N.parseMoney("1,00,00"), null);
+  const r = N.parseProfile(Object.assign({}, N.DEFAULT_PROFILE, N.DEFAULT_RULES, { turnover: "25,00,00" }));
+  assert.equal(r.value, null);
+  assert.match(r.errors[0], /could not read .25,00,00./);
 });
