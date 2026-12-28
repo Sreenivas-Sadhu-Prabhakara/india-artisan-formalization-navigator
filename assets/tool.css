@@ -38,8 +38,8 @@
 .s-required .badge { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 40%,var(--line)); background:color-mix(in srgb,var(--bad) 10%,var(--surface)); }
 .s-recommended { border-left-color:var(--tool); }
 .s-recommended .badge { color:var(--tool-text); border-color:color-mix(in srgb,var(--tool) 40%,var(--line)); background:color-mix(in srgb,var(--tool) 10%,var(--surface)); }
-.s-soon { border-left-color:var(--warn); }
-.s-soon .badge { color:var(--warn); border-color:color-mix(in srgb,var(--warn) 40%,var(--line)); background:color-mix(in srgb,var(--warn) 10%,var(--surface)); }
+.s-soon, .s-check { border-left-color:var(--warn); }
+.s-soon .badge, .s-check .badge { color:var(--warn); border-color:color-mix(in srgb,var(--warn) 40%,var(--line)); background:color-mix(in srgb,var(--warn) 10%,var(--surface)); }
 .s-done { border-left-color:var(--ok); }
 .s-done .badge { color:var(--ok); border-color:color-mix(in srgb,var(--ok) 40%,var(--line)); background:color-mix(in srgb,var(--ok) 10%,var(--surface)); }
 .s-optional { border-left-color:var(--line-2); }

@@ -187,7 +187,7 @@
     });
     if (p.interstate && p.supplies !== "services" && !p.exports) out.push({
       code: "interstate-goods",
-      text: "You sell goods to buyers in other States. Inter-State taxable supply of goods is compulsory registration with no turnover floor.",
+      text: "You sell goods to buyers in other States. Inter-State taxable supply of goods is compulsory registration with no turnover floor, unless an exemption such as the one for handicraft sellers applies.",
       rule: "CGST Act, 2017 s.24"
     });
     if (p.eco === "goods" && !p.ecoIntrastateOnly) out.push({
@@ -216,10 +216,21 @@
     return out;
   }
 
+  // Notification 3/2018-Integrated Tax (22 October 2018, replacing 8/2017): inter-State sellers of listed handicraft or
+  // hand-made goods are exempt from registration within the s.22(1) limit, with a PAN and an e-way bill. Text:
+  // https://taxguru.in/?p=661103, checked 22 December 2026. The list it cites (21/2018-Central Tax (Rate)) was replaced in
+  // September 2025 and nothing from 2026 confirms the exemption, so it is shown as a condition to confirm, never as a verdict.
+  var HANDICRAFT_RELIEF = {
+    text: "You may be exempt from registering for these inter-State sales if all of these hold: your goods are handicrafts listed in the exemption, or listed products made mainly by hand by craftspeople (leather articles, carved wood, bamboo, handloom textiles, hand printing and embroidery, carpets, pottery, metal ware, dolls and toys, folk paintings and others); your total sales across India stay within the section 22(1) registration limit (the services limit entered here); you have a PAN; and you generate an e-way bill for each consignment. Selling through an online marketplace has its own rules. Confirm with the GST helpdesk before you rely on it.",
+    rule: "Notification 3/2018-Integrated Tax, 22 October 2018 — the product list it refers to was replaced in September 2025, so check current rules"
+  };
+
   function gstVerdict(p) {
     var triggers = gstTriggers(p);
     var limit = thresholdFor(p);
     var over = p.turnover > limit;
+    // Only ground is inter-State sale of goods, within the s.22(1) limit: the handicraft exemption may apply.
+    var maybeExempt = triggers.length === 1 && triggers[0].code === "interstate-goods" && p.turnover <= p.thServices;
     if (over) triggers.push({
       code: "threshold",
       text: "Your annual turnover of " + formatMoney(p.turnover) + " is above the " + describeMoney(limit) +
@@ -227,9 +238,9 @@
       rule: "CGST Act, 2017 s.22 — the amount is set by notification and differs by State, so it is an editable field here"
     });
     return {
-      status: p.have.gst ? "done" : (triggers.length ? "required" : "soon"),
+      status: p.have.gst ? "done" : (maybeExempt ? "check" : (triggers.length ? "required" : "soon")),
       triggers: triggers,
-      reliefs: gstReliefs(p),
+      reliefs: maybeExempt ? gstReliefs(p).concat([HANDICRAFT_RELIEF]) : gstReliefs(p),
       limit: limit,
       over: over,
       headroom: over ? 0n : limit - p.turnover,
@@ -320,6 +331,16 @@
     }
   };
 
+  // Income-tax Rules 2026, from 1 April 2026: Form 93 (Indian individual, including a proprietor) and Form 94 (Indian
+  // company, firm, LLP, HUF, trust, association) replace Form 49A. Secondary sources only (businesstoday.in, taxguru.in,
+  // checked 22 December 2026); no official page with these numbers could be opened, hence the online-service advice.
+  function panForm(p) {
+    return (p.entity === "group"
+      ? "Apply in Form 94, the form for an Indian company, firm, society, trust or other entity"
+      : "Apply in Form 93, the form for an Indian individual, which covers a proprietor") +
+      " (Income-tax Rules 2026; it replaced Form 49A on 1 April 2026). Applying online through the official PAN service picks the right form for you.";
+  }
+
   /* ---------- the roadmap ---------- */
 
   var STAGES = [
@@ -342,7 +363,7 @@
       docs: ["Aadhaar card", "Proof of date of birth", "Passport-size photograph"],
       decide: function (p) {
         if (p.hasPan) return { status: "done", because: [{ text: "You already have a PAN." }] };
-        return { status: "required", because: [{ text: "Udyam registration, a bank account and GST all ask for a PAN, so nothing else can start without it. Apply in Form 49A." }] };
+        return { status: "required", because: [{ text: "Udyam registration, a bank account and GST all ask for a PAN, so nothing else can start without it. " + panForm(p) }] };
       }
     },
     {
@@ -451,6 +472,7 @@
           };
         }
         if (g.status === "required") return { status: "required", because: g.triggers, notes: g.reliefs };
+        if (g.status === "check") return { status: "check", because: g.triggers, notes: g.reliefs };
         return {
           status: "soon",
           because: [{
@@ -621,7 +643,7 @@
       decide: function (p, ctx) {
         if (p.eco === "none") return { status: "skip", because: [{ text: "You are not selling through a marketplace." }] };
         var because = [{ text: "You sell " + (p.eco === "goods" ? "goods" : "services") + " through a marketplace, so its sign-up is a gate you have to pass before anything lists." }];
-        if (p.eco === "goods" && p.ecoIntrastateOnly && ctx.gst.status !== "required" && !ctx.gst.already) because.push({
+        if (p.eco === "goods" && p.ecoIntrastateOnly && ctx.gst.status === "soon") because.push({
           text: "Because you stay inside your own State and below the threshold, ask the marketplace whether it accepts the enrolment number route instead of a GSTIN. Not every operator does, and some simply require a GSTIN as a matter of their own policy.",
           rule: "Exemption notified under CGST Act, 2017 s.23(2) for intra-State suppliers of goods through an e-commerce operator — check current rules"
         });
@@ -675,6 +697,7 @@
   var STATUS = {
     done: { label: "Already done", rank: 5 },
     required: { label: "Required", rank: 1 },
+    check: { label: "Required unless exempt — confirm", rank: 1 },
     soon: { label: "Not yet — watch the line", rank: 3 },
     recommended: { label: "Recommended", rank: 2 },
     optional: { label: "Optional", rank: 4 },

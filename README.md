@@ -34,8 +34,9 @@ compulsory on named grounds whatever the turnover — an export, inter-State sup
 goods through a marketplace beyond your own State — and otherwise only once turnover passes the
 threshold. Below that line, with none of those grounds, the tool says so and shows how much room is
 left. Where an exemption is doing the work (intra-State marketplace sales of goods, services through
-a marketplace, inter-State services) it states the exemption as a condition to confirm, not as a
-conclusion.
+a marketplace, inter-State services, and inter-State sales of listed handicrafts within the
+registration limit) it states the exemption as a condition to confirm, not as a conclusion. For the
+handicraft case the verdict reads "Required unless the handicraft exemption applies".
 
 Every reason the page shows carries the rule behind it. That is enforced by a test, not by habit.
 
@@ -52,6 +53,8 @@ GSTIN, or export, and who are being quoted a fee for registrations they may not 
 | **CGST Act, 2017 s.22** — liability to register on turnover | The GST threshold test. The amounts are set by notification and differ by State, so they are editable fields |
 | **CGST Act, 2017 s.23** — persons not liable to register | The exemptions shown as conditions to confirm |
 | **CGST Act, 2017 s.24** — compulsory registration whatever the turnover | Inter-State supply of goods; supply through an e-commerce operator |
+| **Notification 3/2018-Integrated Tax, 22 October 2018** (replacing 8/2017) — inter-State sellers of listed handicraft or hand-made goods exempt from registration within the s.22(1) limit, with a PAN and an e-way bill. Text: <https://taxguru.in/?p=661103>, read 22 December 2026. The product list it refers to (21/2018-Central Tax (Rate)) was replaced in September 2025 and no 2026 confirmation was found | Inter-State goods within the services (s.22(1)) limit: "Required unless exempt — confirm", with the conditions listed. Marketplace sales are not covered by it |
+| **Income-tax Rules 2026**, from 1 April 2026 — PAN application in Form 93 (Indian individual, including a proprietor) or Form 94 (Indian company, firm, LLP, HUF, trust, association), replacing Form 49A. Sources, read 22 December 2026: <https://www.businesstoday.in/personal-finance/tax/story/new-income-tax-act-2025-explained-12-key-tax-forms-changing-from-april-1-2026-530661-2026-05-10>, <https://taxguru.in/income-tax/old-vs-new-income-tax-forms-mapping-commonly-used-form.html> (secondary sources; confirm on incometax.gov.in) | The PAN step, by business type; it also says the official online PAN service picks the form |
 | **CGST Act, 2017 s.25** — procedure; registration in Form GST REG-01 | The GST step and its document list |
 | **CGST Act, 2017 s.52** — tax collected at source by an e-commerce operator | Why a marketplace asks for a GSTIN or an enrolment number |
 | **IGST Act, 2017 s.7(5)** — supply in the course of export is an inter-State supply | Why an exporter registers whatever the turnover |

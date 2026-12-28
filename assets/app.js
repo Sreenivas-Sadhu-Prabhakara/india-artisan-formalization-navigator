@@ -185,6 +185,9 @@
     } else if (g.status === "required") {
       main.textContent = "Required";
       sub.textContent = g.triggers[0].text;
+    } else if (g.status === "check") {
+      main.textContent = "Required unless the handicraft exemption applies";
+      sub.textContent = "You sell goods to other States. A listed handicraft seller within the registration limit, with a PAN and an e-way bill, may be exempt — see the GST step and confirm.";
     } else {
       main.textContent = "Not required yet";
       sub.textContent = A.formatMoney(g.headroom) + " of room before the " +

@@ -124,10 +124,33 @@ test("crossing the threshold is itself a trigger, and the line is exclusive", ()
   assert.match(v.triggers[0].rule, /s\.22/);
 });
 
-test("inter-State supply of goods registers you with no turnover floor", () => {
+test("inter-State supply of goods: required unless the handicraft exemption applies (Notification 3/2018-IT)", () => {
   const v = N.gstVerdict(profile({ turnover: R(50000), interstate: true }));
-  assert.equal(v.status, "required");
+  assert.equal(v.status, "check");
   assert.deepEqual(codes(v), ["interstate-goods"]);
+  assert.match(v.reliefs[v.reliefs.length - 1].rule, /Notification 3\/2018-Integrated Tax/);
+  assert.match(v.reliefs[v.reliefs.length - 1].text, /PAN.*e-way bill/);
+  // The exemption limit is the s.22(1) figure (the services field), not the higher goods-only limit.
+  assert.equal(N.gstVerdict(profile({ turnover: R(2000000), interstate: true })).status, "check");
+  const over = N.gstVerdict(profile({ turnover: R(2000000) + 1n, interstate: true }));
+  assert.equal(over.status, "required");
+  assert.ok(!over.reliefs.some((r) => /3\/2018/.test(r.rule)));
+  // A marketplace beyond the State keeps its own compulsory ground.
+  assert.equal(N.gstVerdict(profile({ turnover: R(50000), interstate: true, eco: "goods", ecoIntrastateOnly: false })).status, "required");
+  // The GST step and the marketplace step follow the verdict.
+  const planned = N.plan(profile({ turnover: R(50000), interstate: true, eco: "goods", ecoIntrastateOnly: true }));
+  assert.equal(byId(planned, "gst").status, "check");
+  assert.equal(N.STATUS.check.label, "Required unless exempt — confirm");
+  assert.ok(!byId(planned, "eco").because.some((b) => /enrolment number route/.test(b.text)));
+});
+
+test("PAN step names Form 93 for an individual or proprietor, Form 94 for a group (from 1 April 2026)", () => {
+  for (const entity of ["individual", "proprietor"]) {
+    const t = byId(N.plan(profile({ entity, hasPan: false })), "pan").because[0].text;
+    assert.match(t, /Form 93/);
+    assert.match(t, /replaced Form 49A on 1 April 2026/);
+  }
+  assert.match(byId(N.plan(profile({ entity: "group", hasPan: false })), "pan").because[0].text, /Form 94/);
 });
 
 test("inter-State supply of services alone does not, and says why", () => {
